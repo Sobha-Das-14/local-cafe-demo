@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velvet Bean | Artisan Coffee & Eatery</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            /* Palette */
+            --bg-color: #F9F7F2;       /* Warm Cream */
+            --text-main: #2C241B;      /* Dark Espresso */
+            --text-light: #6B5C52;     /* Milk Chocolate */
+            --accent: #C68E59;         /* Caramel/Gold */
+            --sage: #8F9E8A;           /* Muted Sage */
+            --white: #FFFFFF;
+            
+            /* Spacing & Layout */
+            --container-width: 1200px;
+            --section-padding: 100px 20px;
+            --border-radius: 12px;
+            
+            /* Typography */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--text-main);
+            color: var(--white);
+            border: 2px solid var(--text-main);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 2px solid var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--text-main);
+            color: var(--white);
+        }
+
+        .btn-sm {
+            padding: 8px 20px;
+            font-size: 0.75rem;
+            width: 100%; /* Full width for menu cards */
+            margin-top: 15px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(249, 247, 242, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            padding: 20px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-main);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            position: relative;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .hero-tag {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 35px;
+            max-width: 90%;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+        }
+
+        .hero-img {
+            border-radius: 200px 200px 0 0;
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            box-shadow: 20px 20px 0px var(--sage);
+        }
+
+        /* --- FEATURES SECTION --- */
+        .features {
+            padding: var(--section-padding);
+            background-color: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .feature-card {
+            padding: 40px 20px;
+            border: 1px solid #eee;
+            border-radius: var(--border-radius);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+        }
+
+        /* --- MENU SECTION (UPDATED) --- */
+        .menu-section {
+            padding: var(--section-padding);
+            background-color: var(--bg-color);
+        }
+
+        /* Clean 3-column grid for desktop */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column; /* Aligns button to bottom */
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 220px; /* Fixed height for consistency */
+            object-fit: cover;
+        }
+
+        .menu-details {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1; /* Fills space to align bottom content */
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .menu-header h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .price {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .menu-desc {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 10px; /* Space before button */
+            flex-grow: 1; /* Pushes button down */
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--sage);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- ABOUT/STORY (UPDATED) --- */
+        .story {
+            padding: var(--section-padding);
+            background-color: var(--text-main);
+            color: var(--white);
+        }
+
+        .story-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* 50/50 Split */
+            gap: 80px; /* Large gap for breathing room */
+            align-items: center; /* Vertical Center */
+        }
+
+        .story-text h2 {
+            color: var(--white);
+            font-size: 3rem;
+            margin-bottom: 25px;
+            line-height: 1.1;
+        }
+
+        .story-text p {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Clean Grid for images instead of messy overlapping */
+        .story-img-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 250px 250px;
+            gap: 15px;
+        }
+
+        .story-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        
+        /* Spanning the first image across 2 rows creates a nice visual anchor */
+        .story-img:first-child {
+            grid-row: span 2; 
+        }
+
+        /* --- TESTIMONIALS --- */
+        .testimonials {
+            padding: var(--section-padding);
+            background-color: var(--white);
+            text-align: center;
+        }
+
+        .quote-icon {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .review-card {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .review-text {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        .reviewer {
+            color: var(--text-light);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #1a1a1a;
+            color: #fff;
+            padding: 80px 20px 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-col p, .footer-col li {
+            color: #aaa;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .footer-col ul li a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--accent);
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .newsletter-form input {
+            padding: 12px 15px;
+            border: none;
+            width: 100%;
+            outline: none;
+            background: #333;
+            color: white;
+        }
+
+        .newsletter-form button {
+            padding: 12px 20px;
+            background-color: var(--accent);
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .newsletter-form button:hover {
+            background-color: #b07d45;
+        }
+
+        .copyright {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 992px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr); /* 2 cols on tablets */
+            }
+            .story-img-group {
+                grid-template-rows: auto;
+                grid-template-columns: 1fr 1fr;
+            }
+            .story-img:first-child {
+                grid-row: span 1;
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+            .hero-content {
+                order: 2;
+            }
+            .hero-image-wrapper {
+                order: 1;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+            .hero-img {
+                height: 400px;
+            }
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr; /* 1 col on mobile */
+            }
+            
+            .story-container {
+                grid-template-columns: 1fr;
+            }
+            .story-text {
+                order: 2;
+                text-align: center;
+            }
+            .story-img-group {
+                order: 1;
+                margin-bottom: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Velvet<span>Bean</span>.</a>
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#about">Our Story</a>
+                    <a href="#menu">Menu</a>
+                    <a href="#visit">Visit Us</a>
+                </div>
+                <a href="#menu" class="btn btn-primary" style="display: none; @media(min-width:768px){display:inline-block;}">Order Online</a>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="hero-tag">Est. 2023</span>
+                <h1>Crafting Moments, <br> One Cup at a Time.</h1>
+                <p>Experience the perfect blend of artisanal brewing, cozy atmosphere, and homemade pastries in the heart of the city.</p>
+                <div class="hero-btns">
+                    <a href="#menu" class="btn btn-primary">View Menu</a>
+                    <a href="#about" class="btn btn-outline" style="margin-left: 10px;">Our Story</a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <!-- Random coffee seed image -->
+                <img src="https://picsum.photos/seed/coffee-art/600/700" alt="Latte Art" class="hero-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose Us?</h2>
+                <p>We believe in quality over quantity. Every bean tells a story.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-leaf feature-icon"></i>
+                    <h3>Ethically Sourced</h3>
+                    <p>We work directly with farmers to ensure fair wages and the highest quality beans.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-mug-hot feature-icon"></i>
+                    <h3>Master Roasted</h3>
+                    <p>Small-batch roasting in-house weekly to guarantee peak freshness and flavor.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-wifi feature-icon"></i>
+                    <h3>Cozy Workspace</h3>
+                    <p>Fast WiFi, comfortable seating, and a quiet environment designed for focus.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section (Cleaned Up) -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>Curated Menu</h2>
+                <p>From classic espressos to seasonal specialties.</p>
+            </div>
+
+            <div class="menu-grid">
+                <!-- Item 1 -->
+                <div class="menu-item">
+                    <div class="badge">Bestseller</div>
+                    <img src="https://picsum.photos/seed/cappuccino/500/350" alt="Cappuccino" class="menu-img">
+                    <div class="menu-details">
+                        <div class="menu-header">
+                            <h3>Classic Cappuccino</h3>
+                            <span class="price">$5.50</span>
+                        </div>
+                        <p class="menu-desc">Rich espresso with steamed milk and a thick layer of velvety foam.</p>
+                        <a href="#" class="btn btn-outline btn-sm">Add to Order</a>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="menu-item">
+                    <img src="https://picsum.photos/seed/avocado-toast/500/350" alt="Avocado Toast" class="menu-img">
+                    <div class="menu-details">
+                        <div class="menu-header">
+                            <h3>Avocado Smash</h3>
+                            <span class="price">$12.00</span>
+                        </div>
+                        <p class="menu-desc">Toasted sourdough, smashed avocado, chili flakes, radish, and a poached egg.</p>
+                        <a href="#" class="btn btn-outline btn-sm">Add to Order</a>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="menu-item">
+                    <div class="badge">New</div>
+                    <img src="https://picsum.photos/seed/matcha-latte/500/350" alt="Matcha Latte" class="menu-img">
+                    <div class="menu-details">
+                        <div class="menu-header">
+                            <h3>Ceremonial Matcha</h3>
+                            <span class="price">$6.50</span>
+                        </div>
+                        <p class="menu-desc">Premium grade matcha powder whisked with creamy oat milk and honey.</p>
+                        <a href="#" class="btn btn-outline btn-sm">Add to Order</a>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="menu-item">
+                    <img src="https://picsum.photos/seed/croissant/500/350" alt="Croissant" class="menu-img">
+                    <div class="menu-details">
+                        <div class="menu-header">
+                            <h3>Butter Croissant</h3>
+                            <span class="price">$4.00</span>
+                        </div>
+                        <p class="menu-desc">Baked fresh every morning. Flaky, golden, and incredibly buttery.</p>
+                        <a href="#" class="btn btn-outline btn-sm">Add to Order</a>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="menu-item">
+                    <img src="https://picsum.photos/seed/cold-brew/500/350" alt="Cold Brew" class="menu-img">
+                    <div class="menu-details">
+                        <div class="menu-header">
+                            <h3>Nitro Cold Brew</h3>
+                            <span class="price">$6.00</span>
+                        </div>
+                        <p class="menu-desc">Steeped for 18 hours and infused with nitrogen for a creamy texture.</p>
+                        <a href="#" class="btn btn-outline btn-sm">Add to Order</a>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="menu-item">
+                    <img src="https://picsum.photos/seed/cheesecake/500/350" alt="Cheesecake" class="menu-img">
+                    <div class="menu-details">
+                        <div class="menu-header">
+                            <h3>Basque Cheesecake</h3>
+                            <span class="price">$8.00</span>
+                        </div>
+                        <p class="menu-desc">Burnt top cheesecake with a creamy, gooey center and caramel notes.</p>
+                        <a href="#" class="btn btn-outline btn-sm">Add to Order</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 60px;">
+                <a href="#" class="btn btn-primary">Download Full Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (Cleaned Up) -->
+    <section class="story" id="about">
+        <div class="container story-container">
+            <div class="story-text">
+                <h2>More Than Just <br>a Coffee Shop.</h2>
+                <p>Velvet Bean started with a simple idea: create a space where the community can slow down. We source our beans from sustainable farms in Ethiopia and Colombia, roasting them to bring out their unique flavor profiles.</p>
+                <p>Whether you're here for a quick espresso on your way to work or spending the afternoon working on your novel, our doors are always open. We pride ourselves on being your "third place" between home and work.</p>
+                <a href="#visit" class="btn btn-primary" style="background-color: white; color: var(--text-main); border-color: white; margin-top: 10px;">Visit Us Today</a>
+            </div>
+            
+            <!-- Clean Image Grid -->
+            <div class="story-img-group">
+                <img src="https://picsum.photos/seed/cafe-interior-modern/400/600" alt="Cafe Interior" class="story-img">
+                <img src="https://picsum.photos/seed/barista-pouring/400/300" alt="Barista" class="story-img">
+                <img src="https://picsum.photos/seed/coffee-beans-wood/400/300" alt="Coffee Beans" class="story-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="review-card">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <p class="review-text">"Hands down the best flat white in the city. The atmosphere is perfect for working or catching up with friends. The staff treats you like family."</p>
+                <p class="reviewer">- Sarah Jenkins, Local Artist</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="visit">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="color: white; margin-bottom: 20px;">Velvet<span>Bean</span>.</div>
+                    <p>Your daily dose of caffeine and calm. Come for the coffee, stay for the vibe.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Visit Us</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> 123 Artisan Ave, Metro City</li>
+                        <li><i class="fas fa-clock" style="margin-right: 10px;"></i> Mon-Fri: 7am - 8pm</li>
+                        <li><i class="fas fa-clock" style="margin-right: 10px;"></i> Sat-Sun: 8am - 9pm</li>
+                        <li><i class="fas fa-phone" style="margin-right: 10px;"></i> (555) 123-4567</li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for updates and 10% off your first order.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault();">
+                        <input type="email" placeholder="Your email...">
+                        <button type="submit">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Velvet Bean Cafe. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Minimal JavaScript for Mobile Menu Toggle -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+
+            menuBtn.addEventListener('click', () => {
+                const isHidden = getComputedStyle(navLinks).display === 'none';
+                if (isHidden) {
+                    navLinks.style.display = 'flex';
+                    navLinks.style.flexDirection = 'column';
+                    navLinks.style.position = 'absolute';
+                    navLinks.style.top = '70px';
+                    navLinks.style.left = '0';
+                    navLinks.style.width = '100%';
+                    navLinks.style.background = '#F9F7F2';
+                    navLinks.style.padding = '20px';
+                    navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                } else {
+                    navLinks.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
